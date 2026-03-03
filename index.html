@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Tienda Online</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f6f9;
+      }
+
+      header {
+        background: #2c3e50;
+        color: white;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 20px;
+        gap: 20px;
+      }
+
+      .products {
+        flex: 2;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .product {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .product img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .product h3 {
+        margin: 10px 0;
+      }
+
+      .product button {
+        background: #27ae60;
+        border: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .product button:hover {
+        background: #219150;
+      }
+
+      .cart {
+        flex: 1;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        height: fit-content;
+      }
+
+      .cart h2 {
+        margin-top: 0;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .cart-item button {
+        background: red;
+        border: none;
+        color: white;
+        padding: 3px 6px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .total {
+        font-weight: bold;
+        margin-top: 15px;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>🛒 Mini Tienda Online</h1>
+    </header>
+
+    <div class="container">
+      <div class="products" id="products"></div>
+
+      <div class="cart">
+        <h2>Carrito</h2>
+        <div id="cart-items"></div>
+        <div class="total">Total: $<span id="total">0</span></div>
+      </div>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "Camisa",
+          price: 25,
+          img: "https://picsum.photos/200?1",
+        },
+        {
+          id: 2,
+          name: "Zapatos",
+          price: 50,
+          img: "https://picsum.photos/200?2",
+        },
+        { id: 3, name: "Reloj", price: 80, img: "https://picsum.photos/200?3" },
+        { id: 4, name: "Gorra", price: 15, img: "https://picsum.photos/200?4" },
+      ];
+
+      let cart = [];
+
+      const productsContainer = document.getElementById("products");
+      const cartItemsContainer = document.getElementById("cart-items");
+      const totalElement = document.getElementById("total");
+
+      function renderProducts() {
+        products.forEach((product) => {
+          const div = document.createElement("div");
+          div.classList.add("product");
+          div.innerHTML = `
+            <img src="${product.img}">
+            <h3>${product.name}</h3>
+            <p>$${product.price}</p>
+            <button onclick="addToCart(${product.id})">Agregar</button>
+        `;
+          productsContainer.appendChild(div);
+        });
+      }
+
+      function addToCart(id) {
+        const product = products.find((p) => p.id === id);
+        cart.push(product);
+        renderCart();
+      }
+
+      function removeFromCart(index) {
+        cart.splice(index, 1);
+        renderCart();
+      }
+
+      function renderCart() {
+        cartItemsContainer.innerHTML = "";
+        let total = 0;
+
+        cart.forEach((item, index) => {
+          total += item.price;
+
+          const div = document.createElement("div");
+          div.classList.add("cart-item");
+          div.innerHTML = `
+            ${item.name} - $${item.price}
+            <button onclick="removeFromCart(${index})">X</button>
+        `;
+          cartItemsContainer.appendChild(div);
+        });
+
+        totalElement.textContent = total;
+      }
+
+      renderProducts();
+    </script>
+  </body>
+</html>
